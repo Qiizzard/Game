@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- iPhone-friendly viewport: no zoom, fills the notch area -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7ec0ee" />
+  <meta name="apple-mobile-web-app-title" content="Cubeworld" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <title>Cubeworld</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loading">
+    <div class="logo">Cubeworld</div>
+    <div class="bar"><div id="loading-bar"></div></div>
+    <div class="hint">Building your world…</div>
+  </div>
+
+  <!-- Desktop start prompt (pointer lock) -->
+  <div id="start" class="hidden">
+    <div class="panel">
+      <h1>Cubeworld</h1>
+      <p>Click to play</p>
+      <p class="small">WASD move · Mouse look · Space jump · Left click break · Right click place · 1–8 pick block</p>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <!-- Crosshair -->
+  <div id="crosshair">+</div>
+
+  <!-- On-screen touch controls -->
+  <div id="touch-ui" class="hidden">
+    <div id="joystick">
+      <div id="joystick-knob"></div>
+    </div>
+
+    <div id="action-buttons">
+      <button id="btn-place" class="action">PLACE</button>
+      <button id="btn-jump" class="action">JUMP</button>
+      <button id="btn-break" class="action">BREAK</button>
+    </div>
+  </div>
+
+  <!-- Hotbar (block picker) shared by touch + desktop -->
+  <div id="hotbar"></div>
+
+  <div id="hud"></div>
+
+  <!-- three.js (vendored UMD global build — works offline, broad Safari support) -->
+  <script src="js/three.min.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

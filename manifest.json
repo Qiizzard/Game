@@ -1,0 +1,14 @@
+{
+  "name": "Cubeworld",
+  "short_name": "Cubeworld",
+  "description": "A Minecraft-like voxel sandbox you can play in your browser.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#6a8caf",
+  "theme_color": "#7ec0ee",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

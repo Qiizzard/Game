@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #7ec0ee;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+}
+
+/* ---- Loading screen ---- */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #6a8caf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  color: #fff;
+  text-align: center;
+  transition: opacity 0.5s;
+}
+#loading.hidden { opacity: 0; pointer-events: none; }
+#loading .logo {
+  font-size: 13vw;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+}
+#loading .bar {
+  width: 60vw;
+  max-width: 320px;
+  height: 14px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 8px;
+  margin: 24px 0 12px;
+  overflow: hidden;
+}
+#loading-bar {
+  width: 0%;
+  height: 100%;
+  background: #8bdc5a;
+  transition: width 0.2s;
+}
+#loading .hint { font-size: 14px; opacity: 0.8; }
+
+/* ---- Desktop start prompt ---- */
+#start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 80;
+  cursor: pointer;
+}
+#start .panel {
+  background: rgba(20,20,20,0.85);
+  color: #fff;
+  padding: 32px 40px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 90%;
+}
+#start h1 { font-size: 40px; margin-bottom: 8px; }
+#start p { margin: 6px 0; font-size: 18px; }
+#start .small { font-size: 13px; opacity: 0.7; margin-top: 16px; line-height: 1.6; }
+
+.hidden { display: none !important; }
+
+/* ---- Crosshair ---- */
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255,255,255,0.85);
+  font-size: 26px;
+  font-weight: 300;
+  z-index: 20;
+  pointer-events: none;
+  text-shadow: 0 0 3px rgba(0,0,0,0.6);
+}
+
+/* ---- Touch controls ---- */
+#touch-ui { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+
+#joystick {
+  position: fixed;
+  left: calc(env(safe-area-inset-left, 0px) + 24px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 90px);
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.3);
+  pointer-events: auto;
+  touch-action: none;
+}
+#joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  border: 2px solid rgba(255,255,255,0.7);
+}
+
+#action-buttons {
+  position: fixed;
+  right: calc(env(safe-area-inset-right, 0px) + 24px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 90px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  pointer-events: none;
+}
+.action {
+  pointer-events: auto;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  touch-action: none;
+}
+.action:active { background: rgba(255,255,255,0.35); }
+#btn-jump { background: rgba(80,160,255,0.4); }
+#btn-break { background: rgba(255,90,90,0.4); }
+#btn-place { background: rgba(90,200,120,0.4); }
+
+/* ---- Hotbar ---- */
+#hotbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  display: flex;
+  gap: 6px;
+  z-index: 40;
+  padding: 6px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+}
+.slot {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.25);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  image-rendering: pixelated;
+}
+.slot.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.4), 0 0 8px rgba(255,255,255,0.6);
+}
+.slot .num {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 10px;
+  color: #fff;
+  text-shadow: 1px 1px 1px #000;
+}
+
+/* ---- HUD ---- */
+#hud {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: calc(env(safe-area-inset-left, 0px) + 10px);
+  z-index: 40;
+  color: #fff;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.6);
+  line-height: 1.5;
+  pointer-events: none;
+}
