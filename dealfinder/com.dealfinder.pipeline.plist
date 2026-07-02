@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.dealfinder.pipeline</string>
+
+  <!-- EDIT: replace YOURUSER (and the path if you cloned elsewhere) -->
+  <key>WorkingDirectory</key>
+  <string>/Users/YOURUSER/Game/dealfinder</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>python3</string>
+    <string>run_pipeline.py</string>
+  </array>
+
+  <!-- Daytime runs only: 9am, 1pm, 5pm. Add/remove dicts to change cadence. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>15</integer></dict>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>/Users/YOURUSER/Game/dealfinder/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOURUSER/Game/dealfinder/logs/launchd.err.log</string>
+
+  <!-- Don't pile up runs if one is still going -->
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

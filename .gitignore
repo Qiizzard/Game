@@ -1,3 +1,14 @@
 node_modules/
 .DS_Store
 *.tgz
+
+# dealfinder — local data, secrets, browser profile
+dealfinder/config.json
+dealfinder/deals.db
+dealfinder/deals.json
+dealfinder/deals.js
+dealfinder/fb_profile/
+dealfinder/logs/
+dealfinder/.venv/
+__pycache__/
+*.pyc

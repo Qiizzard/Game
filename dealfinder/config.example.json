@@ -1,0 +1,79 @@
+{
+  "location": {
+    "marketplace_slug": "victoria",
+    "radius_km": 40,
+    "note": "Radius is applied by setting your Marketplace location once in the Facebook UI while logged into the scraper profile (see README). The slug is used to build search URLs."
+  },
+
+  "keywords": [
+    "dewalt", "milwaukee tool", "makita", "festool", "table saw",
+    "air compressor", "welder", "generator", "pressure washer",
+    "macbook", "ipad", "iphone", "thinkpad", "gaming pc", "graphics card",
+    "nintendo switch", "playstation 5", "xbox series", "steam deck",
+    "camera lens", "dslr", "mirrorless camera", "gopro", "drone",
+    "kitchenaid mixer", "espresso machine", "dyson", "vitamix",
+    "herman miller", "teak", "mid century", "solid wood dresser",
+    "washer dryer", "mini fridge", "air fryer"
+  ],
+
+  "blocklist_keywords": [
+    "clothing", "clothes", "shirt", "hoodie", "jacket", "dress", "jeans",
+    "shoes", "boots", "sneakers", "heels", "purse", "handbag",
+    "baby", "toddler", "kids", "crib", "stroller", "car seat", "bassinet",
+    "diaper", "onesie",
+    "mattress", "box spring", "couch", "sofa", "sectional", "futon",
+    "recliner", "loveseat", "upholstered"
+  ],
+
+  "scrape": {
+    "headless": true,
+    "profile_dir": "fb_profile",
+    "max_listings_per_keyword": 40,
+    "scroll_rounds": 4,
+    "min_action_delay_s": 2.5,
+    "max_action_delay_s": 7.0,
+    "min_keyword_delay_s": 8.0,
+    "max_keyword_delay_s": 20.0
+  },
+
+  "ebay": {
+    "app_id": "",
+    "cert_id": "",
+    "use_marketplace_insights": false,
+    "site": "www.ebay.ca",
+    "marketplace_id": "EBAY_CA",
+    "min_delay_s": 4.0,
+    "max_delay_s": 9.0,
+    "comp_cache_days": 7,
+    "max_comps": 30,
+    "note": "Leave app_id/cert_id empty to use the sold-listings scraper. Env vars EBAY_APP_ID / EBAY_CERT_ID override these. use_marketplace_insights requires eBay's limited-access Marketplace Insights API."
+  },
+
+  "deal": {
+    "min_profit": 100,
+    "min_margin_pct": 40,
+    "ebay_fee_pct": 0.13,
+    "shipping_estimate": 20,
+    "min_comp_sample": 3
+  },
+
+  "recheck": {
+    "enabled": true,
+    "max_per_run": 10,
+    "min_age_hours": 24,
+    "gone_after_days": 7
+  },
+
+  "comp_refresh_days": 7,
+
+  "export": {
+    "json_path": "deals.json"
+  },
+
+  "dashboard": {
+    "refresh_seconds": 60
+  },
+
+  "db_path": "deals.db",
+  "log_dir": "logs"
+}
