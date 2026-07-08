@@ -1,0 +1,62 @@
+{
+  "_readme": [
+    "RCN fleet list for the tracker. MMSIs were collected from public AIS aggregators",
+    "(MarineTraffic, VesselFinder, VesselTracker, FleetMon, MarineVesselTraffic) in July 2026.",
+    "mmsiConfidence: 'high'   = seen on MarineTraffic/VesselFinder directly,",
+    "                'medium' = only on secondary aggregators (marinevesseltraffic/ferrytracker/fleetmon mirrors),",
+    "                'unverified' = no credible public MMSI found; mmsi is null and the ship is",
+    "                               listed in the UI but never subscribed to.",
+    "Note: warships sometimes broadcast under generic AIS names like 'CDN WARSHIP 337';",
+    "the tracker matches on MMSI only, so that is fine.",
+    "Several Kingston-class vessels were paid off (decommissioned) in fall 2025 — they are kept",
+    "here with status 'decommissioned' for completeness and will simply never report."
+  ],
+  "classes": {
+    "halifax": { "label": "Halifax-class frigate", "color": "#0072B2", "shape": "triangle" },
+    "victoria": { "label": "Victoria-class submarine", "color": "#CC79A7", "shape": "ellipse" },
+    "kingston": { "label": "Kingston-class MCDV", "color": "#009E73", "shape": "diamond" },
+    "harry-dewolf": { "label": "Harry DeWolf-class AOPV", "color": "#E69F00", "shape": "square" },
+    "support": { "label": "Support ship", "color": "#D55E00", "shape": "circle" }
+  },
+  "vessels": [
+    { "name": "HMCS Halifax", "hull": "FFH 330", "classId": "halifax", "mmsi": 316138000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Vancouver", "hull": "FFH 331", "classId": "halifax", "mmsi": 316160000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Ville de Québec", "hull": "FFH 332", "classId": "halifax", "mmsi": 316127000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Toronto", "hull": "FFH 333", "classId": "halifax", "mmsi": 316135000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Regina", "hull": "FFH 334", "classId": "halifax", "mmsi": 316148000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Calgary", "hull": "FFH 335", "classId": "halifax", "mmsi": 316158000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Montréal", "hull": "FFH 336", "classId": "halifax", "mmsi": 316129000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Fredericton", "hull": "FFH 337", "classId": "halifax", "mmsi": 316143000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Winnipeg", "hull": "FFH 338", "classId": "halifax", "mmsi": 316147000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Charlottetown", "hull": "FFH 339", "classId": "halifax", "mmsi": 316130000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS St. John's", "hull": "FFH 340", "classId": "halifax", "mmsi": 316196000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Ottawa", "hull": "FFH 341", "classId": "halifax", "mmsi": 316195000, "mmsiConfidence": "medium", "status": "active" },
+
+    { "name": "HMCS Victoria", "hull": "SSK 876", "classId": "victoria", "mmsi": 316306000, "mmsiConfidence": "medium", "status": "active", "note": "Submarines essentially never broadcast AIS while on patrol." },
+    { "name": "HMCS Windsor", "hull": "SSK 877", "classId": "victoria", "mmsi": null, "mmsiConfidence": "unverified", "status": "active", "note": "No credible public MMSI found — not subscribed." },
+    { "name": "HMCS Corner Brook", "hull": "SSK 878", "classId": "victoria", "mmsi": null, "mmsiConfidence": "unverified", "status": "active", "note": "No credible public MMSI found — not subscribed." },
+    { "name": "HMCS Chicoutimi", "hull": "SSK 879", "classId": "victoria", "mmsi": null, "mmsiConfidence": "unverified", "status": "active", "note": "No credible public MMSI found — not subscribed." },
+
+    { "name": "HMCS Kingston", "hull": "MM 700", "classId": "kingston", "mmsi": 316139000, "mmsiConfidence": "medium", "status": "decommissioned", "note": "Paid off 2025." },
+    { "name": "HMCS Glace Bay", "hull": "MM 701", "classId": "kingston", "mmsi": 316293000, "mmsiConfidence": "medium", "status": "decommissioned", "note": "Paid off 2025." },
+    { "name": "HMCS Nanaimo", "hull": "MM 702", "classId": "kingston", "mmsi": 316113000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Edmonton", "hull": "MM 703", "classId": "kingston", "mmsi": 316141000, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Shawinigan", "hull": "MM 704", "classId": "kingston", "mmsi": 316296000, "mmsiConfidence": "medium", "status": "decommissioned", "note": "Paid off 2025." },
+    { "name": "HMCS Whitehorse", "hull": "MM 705", "classId": "kingston", "mmsi": 316192000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Yellowknife", "hull": "MM 706", "classId": "kingston", "mmsi": 316191000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Goose Bay", "hull": "MM 707", "classId": "kingston", "mmsi": 316200000, "mmsiConfidence": "medium", "status": "decommissioned", "note": "Paid off 2025." },
+    { "name": "HMCS Moncton", "hull": "MM 708", "classId": "kingston", "mmsi": 316294000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Saskatoon", "hull": "MM 709", "classId": "kingston", "mmsi": 316259000, "mmsiConfidence": "medium", "status": "decommissioned", "note": "Paid off September 2025." },
+    { "name": "HMCS Brandon", "hull": "MM 710", "classId": "kingston", "mmsi": 316267000, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Summerside", "hull": "MM 711", "classId": "kingston", "mmsi": 316295000, "mmsiConfidence": "high", "status": "decommissioned", "note": "Paid off 2025." },
+
+    { "name": "HMCS Harry DeWolf", "hull": "AOPV 430", "classId": "harry-dewolf", "mmsi": 316014510, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Margaret Brooke", "hull": "AOPV 431", "classId": "harry-dewolf", "mmsi": 316014540, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Max Bernays", "hull": "AOPV 432", "classId": "harry-dewolf", "mmsi": 316014550, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS William Hall", "hull": "AOPV 433", "classId": "harry-dewolf", "mmsi": 316014560, "mmsiConfidence": "medium", "status": "active" },
+    { "name": "HMCS Frédérick Rolette", "hull": "AOPV 434", "classId": "harry-dewolf", "mmsi": 316014570, "mmsiConfidence": "high", "status": "active" },
+    { "name": "HMCS Robert Hampton Gray", "hull": "AOPV 435", "classId": "harry-dewolf", "mmsi": null, "mmsiConfidence": "unverified", "status": "pre-commissioning", "note": "Delivered 2025, not yet seen on public AIS aggregators — not subscribed." },
+
+    { "name": "MV Asterix", "hull": "NRU Asterix", "classId": "support", "mmsi": 316030879, "mmsiConfidence": "high", "status": "active", "note": "Civilian-crewed replenishment ship — broadcasts AIS far more reliably than the warships." }
+  ]
+}
